@@ -1,0 +1,26 @@
+<nav class="glass navbar">
+  <div class="container nav-content">
+    <a routerLink="/" class="brand">
+      <span class="text-primary">Teranga</span>Agri
+    </a>
+
+    <ul class="nav-links">
+      <li><a routerLink="/lands" routerLinkActive="active">Terres</a></li>
+      <li><a routerLink="/jobs" routerLinkActive="active">Emplois</a></li>
+      <li><a routerLink="/technicians" routerLinkActive="active">Techniciens</a></li>
+    </ul>
+
+    <div class="nav-auth">
+      <ng-container *ngIf="isLoggedIn(); else notLoggedIn">
+        <a routerLink="/dashboard" class="btn btn-text" routerLinkActive="active">
+          Mon Espace
+        </a>
+        <button class="btn btn-outline" (click)="logout()">Déconnexion</button>
+      </ng-container>
+      <ng-template #notLoggedIn>
+        <a routerLink="/login" class="btn btn-text">Connexion</a>
+        <a routerLink="/register" class="btn btn-primary">S'inscrire</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

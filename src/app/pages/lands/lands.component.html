@@ -1,0 +1,70 @@
+<div class="marketplace-page">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">Terres Agricoles</h1>
+      <p class="page-subtitle">Découvrez des opportunités pour vos projets agricoles.</p>
+    </header>
+
+    <div class="filter-bar glass">
+      <div class="filter-group">
+        <label>Région</label>
+        <select [(ngModel)]="filters.region" (change)="onFilterChange()">
+          <option value="">Toutes les régions</option>
+          <option value="Dakar">Dakar</option>
+          <option value="Thies">Thiès</option>
+          <option value="Saint-Louis">Saint-Louis</option>
+          <option value="Casamance">Casamance</option>
+          <option value="Kaolack">Kaolack</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Type de contrat</label>
+        <select [(ngModel)]="filters.type" (change)="onFilterChange()">
+          <option value="">Tous les types</option>
+          <option value="sale">Vente</option>
+          <option value="rent">Location</option>
+        </select>
+      </div>
+      <div class="filter-group-search">
+        <label>Rechercher</label>
+        <input type="text" placeholder="Ex: Terrain fertile..." [(ngModel)]="searchTerm" (input)="applySearch()">
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement des terres...</p>
+    </div>
+
+    <div *ngIf="!loading && filteredLands.length === 0" class="empty-state">
+      <p>Aucune terre ne correspond à vos critères.</p>
+    </div>
+
+    <div class="lands-grid" *ngIf="!loading && filteredLands.length > 0">
+      <div class="land-card animate-fade-up" *ngFor="let land of filteredLands">
+        <div class="land-image" [style.backgroundImage]="'url(' + getLandImage(land) + ')'">
+          <span class="land-type-badge">{{ getLandTypeLabel(land.type) }}</span>
+        </div>
+        <div class="land-info">
+          <h3 class="land-title">{{ land.title }}</h3>
+          <p class="land-location">📍 {{ land.city }}, {{ land.region }}</p>
+          <div class="land-stats">
+            <div class="stat">
+              <span class="stat-label">Surface</span>
+              <span class="stat-value">{{ land.surface_area }} ha</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Prix</span>
+              <span class="stat-value text-primary">{{ land.price | number }} FCFA</span>
+            </div>
+          </div>
+          <div class="soil-preview" *ngIf="land.soil_analysis">
+            <span class="soil-tag">pH: {{ land.soil_analysis.ph }}</span>
+            <span class="soil-tag">Humidité: {{ land.soil_analysis.moisture }}%</span>
+          </div>
+          <a [routerLink]="['/lands', land.id]" class="btn btn-outline btn-block">Voir détails</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

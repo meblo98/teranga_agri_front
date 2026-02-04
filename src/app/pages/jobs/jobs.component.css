@@ -1,0 +1,96 @@
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: var(--transition);
+}
+
+.job-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow);
+  transform: translateX(8px);
+}
+
+.job-card-header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.employer-logo {
+  width: 60px;
+  height: 60px;
+  background: var(--primary-light);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.job-main-info {
+  flex: 1;
+}
+
+.job-title {
+  font-size: 22px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.employer-name {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.job-type-tag {
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.job-card-body {
+  margin-bottom: 24px;
+}
+
+.job-snippet {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.job-meta {
+  display: flex;
+  gap: 24px;
+}
+
+.meta-item {
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.job-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .job-card { padding: 24px; }
+  .job-card-header { flex-wrap: wrap; }
+  .job-type-tag { order: -1; margin-left: auto; }
+}

@@ -1,0 +1,60 @@
+<div class="marketplace-page">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">Offres d'Emploi</h1>
+      <p class="page-subtitle">Trouvez votre prochaine opportunité dans le secteur agricole.</p>
+    </header>
+
+    <div class="filter-bar glass">
+      <div class="filter-group-search">
+        <label>Où recherchez-vous ?</label>
+        <input type="text" placeholder="Ville ou région..." [(ngModel)]="locationFilter" (input)="onFilterChange()">
+      </div>
+      <div class="filter-group">
+        <label>Type de poste</label>
+        <select>
+          <option value="">Tous les types</option>
+          <option value="CDI">CDI</option>
+          <option value="CDD">CDD</option>
+          <option value="Saisonnier">Saisonnier</option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement des offres...</p>
+    </div>
+
+    <div *ngIf="!loading && jobs.length === 0" class="empty-state">
+      <p>Aucune offre d'emploi disponible pour le moment.</p>
+    </div>
+
+    <div class="jobs-list" *ngIf="!loading && jobs.length > 0">
+      <div class="job-card animate-fade-up" *ngFor="let job of jobs">
+        <div class="job-card-header">
+          <div class="employer-logo">
+            {{ job.employer?.name?.charAt(0) }}
+          </div>
+          <div class="job-main-info">
+            <h3 class="job-title">{{ job.title }}</h3>
+            <p class="employer-name">{{ job.employer?.name }}</p>
+          </div>
+          <div class="job-type-tag">{{ job.type }}</div>
+        </div>
+        
+        <div class="job-card-body">
+          <p class="job-snippet">{{ job.description | slice:0:150 }}...</p>
+          <div class="job-meta">
+            <span class="meta-item">📍 {{ job.location }}</span>
+            <span class="meta-item">💰 {{ job.salary | number }} FCFA</span>
+          </div>
+        </div>
+
+        <div class="job-card-footer">
+          <a [routerLink]="['/jobs', job.id]" class="btn btn-primary">Voir l'offre</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

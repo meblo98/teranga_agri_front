@@ -1,0 +1,66 @@
+<div class="auth-page">
+  <div class="auth-card animate-fade-up">
+    <div class="auth-header">
+      <h2 class="auth-title">Rejoignez-nous</h2>
+      <p class="auth-subtitle">Créez votre compte pour commencer l'aventure Teranga Agri.</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Nom complet</label>
+        <input type="text" id="name" formControlName="name" placeholder="Ex: Moussa Diop">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" formControlName="email" placeholder="votre@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Téléphone</label>
+        <input type="text" id="phone" formControlName="phone" placeholder="Ex: 77 000 00 00">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="role">Je suis un...</label>
+          <select id="role" formControlName="role">
+            <option value="landowner">Propriétaire de terre</option>
+            <option value="farmer">Agriculteur / Investisseur</option>
+            <option value="technician">Technicien Agricole</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city">Ville</label>
+          <input type="text" id="city" formControlName="city" placeholder="Ex: Thiès">
+        </div>
+      </div>
+
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" formControlName="password" placeholder="••••••••">
+        <div class="error-msg" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">
+          Le mot de passe doit contenir au moins 6 caractères
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password_confirmation">Confirmer le mot de passe</label>
+        <input type="password" id="password_confirmation" formControlName="password_confirmation" placeholder="••••••••">
+        <div class="error-msg" *ngIf="registerForm.get('password_confirmation')?.touched && registerForm.errors?.['passwordMismatch']">
+          Les mots de passe ne correspondent pas
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="registerForm.invalid || loading">
+        {{ loading ? 'Création du compte...' : "S'inscrire" }}
+      </button>
+
+      <div class="auth-footer">
+        Déjà un compte ? <a routerLink="/login">Se connecter</a>
+      </div>
+    </form>
+  </div>
+</div>

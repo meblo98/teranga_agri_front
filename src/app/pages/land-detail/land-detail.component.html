@@ -1,0 +1,121 @@
+<div class="land-detail-page animate-fade-up" *ngIf="land">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a routerLink="/lands">Marketplace</a> / <span>{{ land.title }}</span>
+    </nav>
+
+    <div class="land-layout">
+      <div class="land-main">
+        <div class="land-gallery-placeholder" [style.backgroundImage]="'url(' + getLandImage(land) + ')'" [style.backgroundSize]="'cover'" [style.backgroundPosition]="'center'">
+           <div class="gallery-overlay">
+             <span class="land-type-badge">{{ getLandTypeLabel(land.type) }}</span>
+           </div>
+        </div>
+
+        <section class="land-section">
+          <h1 class="land-title-lg">{{ land.title }}</h1>
+          <p class="land-location-lg">📍 {{ land.city }}, {{ land.region }}</p>
+          
+          <div class="land-description">
+            <h3>Description</h3>
+            <p>{{ land.description }}</p>
+          </div>
+        </section>
+
+        <section class="land-section" *ngIf="land.soil_analysis">
+          <h3 class="section-title-sm">📊 Analyse du Sol</h3>
+          <div class="soil-grid">
+            <div class="soil-card">
+              <span class="label">pH</span>
+              <span class="value">{{ land.soil_analysis.ph }}</span>
+              <span class="indicator" [style.color]="land.soil_analysis.ph > 6 ? 'var(--success)' : 'var(--secondary)'">
+                {{ land.soil_analysis.ph > 6 ? 'Optimal' : 'Aride' }}
+              </span>
+            </div>
+            <div class="soil-card">
+              <span class="label">Matière Orga.</span>
+              <span class="value">{{ land.soil_analysis.organic_matter }}%</span>
+            </div>
+            <div class="soil-card">
+              <span class="label">Humidité</span>
+              <span class="value">{{ land.soil_analysis.moisture }}%</span>
+            </div>
+            <div class="soil-card">
+              <span class="label">N-P-K</span>
+              <span class="value">{{ land.soil_analysis.nitrogen }}-{{ land.soil_analysis.phosphorus }}-{{ land.soil_analysis.potassium }}</span>
+            </div>
+          </div>
+          
+          <div class="recommendations-box" *ngIf="land.soil_analysis.recommendations">
+            <h4>Recommandations d'experts</h4>
+            <p>{{ land.soil_analysis.recommendations }}</p>
+          </div>
+        </section>
+
+        <section class="land-section" *ngIf="land.latitude && land.longitude">
+          <h3 class="section-title-sm">📍 Localisation</h3>
+          <div id="map" style="height: 400px; width: 100%; border-radius: 12px; z-index: 1;"></div>
+        </section>
+      </div>
+
+      <aside class="land-sidebar">
+        <div class="price-card glass">
+          <div class="price-header">
+            <span class="price-value">{{ land.price | number }} FCFA</span>
+            <span class="price-unit">/ {{ land.type === 'rent' ? 'an' : 'total' }}</span>
+          </div>
+          <div class="surface-info">
+            <strong>Surface:</strong> {{ land.surface_area }} Hectares
+          </div>
+          
+          <div class="owner-info" *ngIf="land.owner">
+            <h4>Propriétaire</h4>
+            <div class="owner-profile">
+              <div class="owner-avatar">
+                {{ land.owner.name.charAt(0) }}
+              </div>
+              <div class="owner-details">
+                <p class="owner-name">{{ land.owner.name }}</p>
+                <p class="owner-city">{{ land.owner.city }}</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" (click)="openContactModal()">Contacter le propriétaire</button>
+          <button class="btn btn-outline btn-block">Partager l'offre</button>
+        </div>
+        
+        <div class="safety-tips">
+          <p>⚠️ Conseils de sécurité: Ne payez jamais avant d'avoir visité le terrain en personne.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!land && !loading" class="container text-center" style="padding: 100px;">
+  <h2>Terre introuvable</h2>
+  <a routerLink="/lands" class="btn btn-primary">Retour au Marketplace</a>
+</div>
+
+<!-- Modal de Contact -->
+<div class="modal-overlay" *ngIf="showContactModal" (click)="closeContactModal()">
+  <div class="modal-card glass" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h3>Contacter le propriétaire</h3>
+      <button class="close-btn" (click)="closeContactModal()">×</button>
+    </header>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea [(ngModel)]="contactMessage" rows="5" class="form-control" placeholder="Écrivez votre message ici..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeContactModal()">Annuler</button>
+      <button class="btn btn-primary" [disabled]="!contactMessage.trim() || sendingRequest" (click)="sendContactRequest()">
+        {{ sendingRequest ? 'Envoi...' : 'Envoyer le message' }}
+      </button>
+    </div>
+  </div>
+</div>

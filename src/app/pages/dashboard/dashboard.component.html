@@ -1,0 +1,160 @@
+<div class="dashboard-page" *ngIf="user">
+  <div class="container">
+    <header class="dashboard-header">
+      <div class="welcome-section">
+        <h1 class="dashboard-title">Bienvenue, {{ user.name }} 👋</h1>
+        <p class="dashboard-subtitle">{{ getRoleLabel(user.role) }}</p>
+      </div>
+      <button class="btn btn-outline" (click)="logout()">Déconnexion</button>
+    </header>
+
+    <!-- Dashboard pour Propriétaire de Terre -->
+    <div *ngIf="user.role === 'landowner'" class="dashboard-content">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-icon">🌾</span>
+          <div class="stat-details">
+            <span class="stat-label">Mes terres</span>
+            <span class="stat-value">{{ userLands.length }}</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">💼</span>
+          <div class="stat-details">
+            <span class="stat-label">Demandes reçues</span>
+            <span class="stat-value">{{ contactRequestsCount }}</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">💰</span>
+          <div class="stat-details">
+            <span class="stat-label">Revenus estimés</span>
+            <span class="stat-value">0 FCFA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Mes Terres Publiées</h2>
+        <a routerLink="/lands/new" class="btn btn-primary">Ajouter une terre</a>
+      </div>
+
+      <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement de vos terres...</p>
+      </div>
+
+      <div *ngIf="!loading && userLands.length === 0" class="empty-state">
+        <p>Vous n'avez pas encore publié de terres.</p>
+        <a routerLink="/lands/new" class="btn btn-outline">Publier ma première terre</a>
+      </div>
+
+      <div class="lands-grid" *ngIf="!loading && userLands.length > 0">
+        <div class="land-card glass" *ngFor="let land of userLands">
+          <div class="land-image" [style.backgroundImage]="'url(' + getLandImage(land) + ')'"></div>
+          <div class="land-content">
+            <h3>{{ land.title }}</h3>
+            <p class="location">📍 {{ land.city }} - {{ land.region }}</p>
+            <div class="land-meta">
+              <span>{{ land.surface_area }} ha</span>
+              <span>{{ land.price | number }} FCFA</span>
+            </div>
+            <div class="land-actions">
+              <a [routerLink]="['/lands', land.id]" class="btn btn-sm btn-outline">Voir</a>
+              <a [routerLink]="['/lands/edit', land.id]" class="btn btn-sm btn-primary">Modifier</a>
+              <button (click)="deleteLand(land.id)" class="btn btn-sm btn-danger">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-cards">
+        <div class="action-card glass">
+          <h3>🔍 Trouver des agriculteurs</h3>
+          <p>Recherchez des investisseurs intéressés par vos terres</p>
+          <a routerLink="/farmers" class="btn btn-outline">Voir les profils</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard pour Agriculteur/Investisseur -->
+    <div *ngIf="user.role === 'farmer'" class="dashboard-content">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-icon">🌱</span>
+          <div class="stat-details">
+            <span class="stat-label">Projets actifs</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">📋</span>
+          <div class="stat-details">
+            <span class="stat-label">Terres favorites</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">👥</span>
+          <div class="stat-details">
+            <span class="stat-label">Contacts</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-cards">
+        <div class="action-card glass">
+          <h3>🌾 Parcourir les terres</h3>
+          <p>Découvrez des opportunités agricoles adaptées à vos besoins</p>
+          <a routerLink="/lands" class="btn btn-primary">Explorer le marketplace</a>
+        </div>
+        <div class="action-card glass">
+          <h3>👨‍🌾 Recruter des techniciens</h3>
+          <p>Trouvez des experts pour vos projets agricoles</p>
+          <a routerLink="/technicians" class="btn btn-outline">Voir les profils</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard pour Technicien Agricole -->
+    <div *ngIf="user.role === 'technician'" class="dashboard-content">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-icon">💼</span>
+          <div class="stat-details">
+            <span class="stat-label">Candidatures</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">⭐</span>
+          <div class="stat-details">
+            <span class="stat-label">Évaluations</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">🎯</span>
+          <div class="stat-details">
+            <span class="stat-label">Missions terminées</span>
+            <span class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-cards">
+        <div class="action-card glass">
+          <h3>📢 Offres d'emploi</h3>
+          <p>Consultez les dernières opportunités dans le secteur agricole</p>
+          <a routerLink="/jobs" class="btn btn-primary">Voir les offres</a>
+        </div>
+        <div class="action-card glass">
+          <h3>👤 Mon profil professionnel</h3>
+          <p>Mettez à jour vos compétences et expériences</p>
+          <a routerLink="/profile" class="btn btn-outline">Modifier le profil</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

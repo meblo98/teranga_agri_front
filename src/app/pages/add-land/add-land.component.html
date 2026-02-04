@@ -1,0 +1,127 @@
+<div class="add-land-page">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{{ isEditMode ? 'Modifier la terre' : 'Ajouter une terre' }}</h1>
+      <p class="page-subtitle">
+        {{ isEditMode ? 'Mettez à jour les informations de votre terre' : 'Publiez votre terre sur le marketplace Teranga Agri' }}
+      </p>
+    </header>
+
+    <form [formGroup]="landForm" (ngSubmit)="onSubmit()" class="land-form glass">
+      <section class="form-section">
+        <h3 class="section-title">📋 Informations générales</h3>
+        
+        <div class="form-group">
+          <label for="title">Titre de l'annonce *</label>
+          <input type="text" id="title" formControlName="title" placeholder="Ex: Terre fertile de 5 hectares à Thiès">
+        </div>
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea id="description" formControlName="description" rows="4" 
+                    placeholder="Décrivez votre terre, son emplacement, ses caractéristiques..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="surface_area">Surface (hectares) *</label>
+            <input type="number" id="surface_area" formControlName="surface_area" placeholder="Ex: 5">
+          </div>
+
+          <div class="form-group">
+            <label for="price">Prix (FCFA) *</label>
+            <input type="number" id="price" formControlName="price" placeholder="Ex: 5000000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type">Type de contrat *</label>
+            <select id="type" formControlName="type">
+              <option value="">Choisir...</option>
+              <option value="sale">Vente</option>
+              <option value="rent">Location</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="region">Région *</label>
+            <select id="region" formControlName="region">
+              <option value="">Choisir...</option>
+              <option value="Dakar">Dakar</option>
+              <option value="Thies">Thiès</option>
+              <option value="Saint-Louis">Saint-Louis</option>
+              <option value="Kaolack">Kaolack</option>
+              <option value="Casamance">Casamance</option>
+              <option value="Fatick">Fatick</option>
+              <option value="Louga">Louga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="city">Ville *</label>
+          <input type="text" id="city" formControlName="city" placeholder="Ex: Mbour">
+        </div>
+
+        <div class="form-group">
+          <label for="coordinates">Coordonnées GPS (optionnel)</label>
+          <input type="text" id="coordinates" formControlName="coordinates" 
+                 placeholder="Ex: 14.7167, -17.4677">
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3 class="section-title">🧪 Analyse du sol (optionnel)</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ph">pH</label>
+            <input type="number" id="ph" formControlName="ph" step="0.1" placeholder="Ex: 6.5">
+          </div>
+
+          <div class="form-group">
+            <label for="organic_matter">Matière organique (%)</label>
+            <input type="number" id="organic_matter" formControlName="organic_matter" 
+                   step="0.1" placeholder="Ex: 3.5">
+          </div>
+
+          <div class="form-group">
+            <label for="moisture">Humidité (%)</label>
+            <input type="number" id="moisture" formControlName="moisture" 
+                   step="0.1" placeholder="Ex: 25">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nitrogen">Azote (N)</label>
+            <input type="number" id="nitrogen" formControlName="nitrogen" step="0.1" placeholder="Ex: 2.5">
+          </div>
+
+          <div class="form-group">
+            <label for="phosphorus">Phosphore (P)</label>
+            <input type="number" id="phosphorus" formControlName="phosphorus" step="0.1" placeholder="Ex: 1.8">
+          </div>
+
+          <div class="form-group">
+            <label for="potassium">Potassium (K)</label>
+            <input type="number" id="potassium" formControlName="potassium" step="0.1" placeholder="Ex: 2.2">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="recommendations">Recommandations des experts (optionnel)</label>
+          <textarea id="recommendations" formControlName="recommendations" rows="3"
+                    placeholder="Recommandations pour l'utilisation optimale du sol..."></textarea>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" routerLink="/dashboard">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="landForm.invalid || loading">
+          {{ loading ? 'Chargement...' : (isEditMode ? 'Enregistrer les modifications' : 'Publier la terre') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
